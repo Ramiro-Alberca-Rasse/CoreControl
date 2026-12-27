@@ -1,0 +1,12 @@
+{
+    "plans": [
+        {
+            "guid": "c412c99e-d829-4614-bc5c-db1ceafec509",
+            "name": "Bitsum Highest Performance"
+        },
+        {
+            "guid": "fea94dd1-b761-44e7-876b-8bd544db427f",
+            "name": "Prueba"
+        }
+    ]
+}
