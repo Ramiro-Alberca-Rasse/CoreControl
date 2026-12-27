@@ -1,0 +1,5 @@
+*.exe
+*.log
+*.tmp
+config.json
+custom_plans.json
