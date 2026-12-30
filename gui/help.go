@@ -23,7 +23,9 @@ const helpText = `Después de descargar LibreHardwareMonitor:
 
 6. En CoreControl, abrí Ajustes, asigná los tres planes y guardá. Después tocá Iniciar monitoreo.
 
-LibreHardwareMonitor tiene que quedar abierto mientras usás CoreControl.`
+LibreHardwareMonitor tiene que quedar abierto mientras usás CoreControl.
+
+Tu configuración y el archivo errores.log están en %AppData%\CoreControl.`
 
 func link(label, address string) *widget.Hyperlink {
 	u, _ := url.Parse(address)

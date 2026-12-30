@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"image/color"
 	"io"
+	"log"
 	"math"
 	"net/http"
 	"os"
@@ -171,12 +172,22 @@ func parseLimits(a, b string) (int, int, error) {
 }
 
 func main() {
+	event, first := singleInstance()
+	if !first {
+		return
+	}
+	dataErr := setupData()
+	openLog()
+	defer logPanic()
 	a := app.NewWithID("com.corecontrol.desktop")
 	a.Settings().SetTheme(coreTheme{theme.DefaultTheme()})
 	w := a.NewWindow("CoreControl")
 	a.SetIcon(appIcon)
 	w.Resize(fyne.NewSize(1280, 800))
-	fail := func(err error) { dialog.ShowError(err, w) }
+	fail := func(err error) {
+		log.Println(err)
+		dialog.ShowError(err, w)
+	}
 
 	cfg, loadErr := configuration.LoadConfig(configFile)
 	if loadErr != nil {
@@ -244,6 +255,7 @@ func main() {
 		conf, address, finished := cfg, url, done
 		go func() {
 			defer close(finished)
+			defer logPanic()
 			ctl := controller.NewControllerWithPowerManager(conf, winPower{})
 			t := conf.Temperatures
 			rules := automation.TemperatureRules{
@@ -252,6 +264,7 @@ func main() {
 				GPUWarning: t.GPU.Warning, GPUWarningReset: t.GPU.WarningReset,
 				GPUCritical: t.GPU.Critical, GPUCriticalReset: t.GPU.CriticalReset,
 			}
+			failures, lost := 0, false
 			var state, previous automation.ProtectionState
 			// Al detener, restaura el plan normal si CoreControl lo había cambiado.
 			defer ctl.Update(automation.ProtectionState{})
@@ -267,14 +280,40 @@ func main() {
 					automation.EvaluateTemperatures(r.cpu, r.gpu, rules, &state)
 					ctlErr = ctl.Update(state)
 				}
+				// Tras 5 lecturas fallidas se avisa; el plan actual no se toca.
+				alert := ""
+				if err != nil {
+					failures++
+					if failures == 5 {
+						lost, alert = true, "Sin lectura de los sensores. Se mantiene el plan actual."
+						log.Println("sensores:", err)
+					}
+				} else {
+					if lost {
+						lost, alert = false, "Se recuperó la lectura de los sensores."
+						log.Println(alert)
+					}
+					failures = 0
+				}
 				active, activeErr := winPower{}.GetActivePowerScheme()
-				now, before := state, previous
+				now, before, isLost := state, previous, lost
 				previous = state
 				fyne.Do(func() {
 					if ctx.Err() != nil {
 						return
 					}
 					showActive(active, activeErr)
+					if alert != "" {
+						logEvent(alert)
+						a.SendNotification(fyne.NewNotification("CoreControl", alert))
+						if isLost {
+							for _, g := range []*gauge{cpu, gpu} {
+								g.value.Text, g.state.Text = "--°", "Sin lectura"
+								g.value.Refresh()
+								g.state.Refresh()
+							}
+						}
+					}
 					if err != nil {
 						status.SetText("Sin lectura: " + err.Error())
 						status.Show()
@@ -304,6 +343,7 @@ func main() {
 						}
 					}
 					if ctlErr != nil {
+						log.Println("controlador:", ctlErr)
 						logEvent("Error al cambiar de plan: " + ctlErr.Error())
 					}
 				})
@@ -619,5 +659,14 @@ func main() {
 	if loadErr != nil {
 		fail(fmt.Errorf("se usan los valores predeterminados: %w", loadErr))
 	}
+	if dataErr != nil {
+		fail(fmt.Errorf("no se pudo usar la carpeta de datos: %w", dataErr))
+	}
+	onSecondLaunch(event, func() {
+		fyne.Do(func() {
+			w.Show()
+			w.RequestFocus()
+		})
+	})
 	w.ShowAndRun()
 }

@@ -1,0 +1,31 @@
+{
+    "power_plans": {
+        "normal_plan_guid": "9897998c-92de-4669-853f-b7cd3ecb2790",
+        "warning_plan_guid": "381b4222-f694-41f0-9685-ff5bb260df2e",
+        "critical_plan_guid": "a1841308-3541-4fab-bc81-f71556f20b4a"
+    },
+    "temperatures": {
+        "cpu": {
+            "warning": 75,
+            "warning_reset": 70,
+            "critical": 85,
+            "critical_reset": 80
+        },
+        "gpu": {
+            "warning": 80,
+            "warning_reset": 75,
+            "critical": 90,
+            "critical_reset": 85
+        }
+    },
+    "automation": {
+        "warning_auto_switch": true,
+        "critical_auto_switch": true,
+        "restore_normal_plan": true
+    },
+    "notifications": {
+        "warning": true,
+        "critical": true,
+        "recovery": true
+    }
+}
