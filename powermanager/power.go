@@ -2,7 +2,6 @@ package powermanager
 
 import (
 	"fmt"
-	"os/exec"
 	"regexp"
 	"strings"
 )
@@ -65,7 +64,7 @@ var (
 
 // GetActivePowerScheme devuelve el plan de energía actualmente activo.
 func GetActivePowerScheme() (PowerScheme, error) {
-	cmd := exec.Command("powercfg", "/getactivescheme")
+	cmd := Command("powercfg", "/getactivescheme")
 
 	output, err := cmd.CombinedOutput()
 	if err != nil {
@@ -86,7 +85,7 @@ func GetActivePowerScheme() (PowerScheme, error) {
 
 // GetListPowerSchemes devuelve todos los planes de energía disponibles.
 func GetListPowerSchemes() ([]PowerScheme, error) {
-	cmd := exec.Command("powercfg", "/list")
+	cmd := Command("powercfg", "/list")
 
 	output, err := cmd.CombinedOutput()
 	if err != nil {
@@ -114,7 +113,7 @@ func SetActivePowerScheme(schemeGUID string) error {
 		return fmt.Errorf("el GUID del plan de energía no es válido")
 	}
 
-	cmd := exec.Command("powercfg", "/setactive", schemeGUID)
+	cmd := Command("powercfg", "/setactive", schemeGUID)
 
 	output, err := cmd.CombinedOutput()
 	if err != nil {
@@ -138,7 +137,7 @@ func GetPowerSchemeDetails(guid string) (PowerSchemeDetails, error) {
 		)
 	}
 
-	cmd := exec.Command("powercfg", "/query", guid)
+	cmd := Command("powercfg", "/query", guid)
 
 	output, err := cmd.CombinedOutput()
 	if err != nil {

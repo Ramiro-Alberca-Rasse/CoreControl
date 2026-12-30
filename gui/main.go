@@ -8,7 +8,6 @@ import (
 	"math"
 	"net/http"
 	"os"
-	"os/exec"
 	"regexp"
 	"strconv"
 	"strings"
@@ -127,7 +126,7 @@ func readSensors(ctx context.Context, url string) (r reading, err error) {
 var hexValue = regexp.MustCompile(`(?i)0x([0-9a-f]+)\s*$`)
 
 func power(args ...string) (string, error) {
-	out, err := exec.Command("powercfg", args...).CombinedOutput()
+	out, err := powermanager.Command("powercfg", args...).CombinedOutput()
 	if err != nil {
 		return "", fmt.Errorf("powercfg: %w: %s", err, out)
 	}

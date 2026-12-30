@@ -2,7 +2,6 @@ package powermanager
 
 import (
 	"fmt"
-	"os/exec"
 	"regexp"
 	"strconv"
 	"strings"
@@ -53,7 +52,7 @@ func CreateCustomPlan(
 	}
 
 	// Duplicar el plan base.
-	output, err := exec.Command(
+	output, err := Command(
 		"powercfg",
 		"/duplicatescheme",
 		baseGUID,
@@ -92,7 +91,7 @@ func CreateCustomPlan(
 	// Eliminar la copia si falla alguna configuración.
 	rollback := func(cause error) error {
 
-		deleteOutput, deleteErr := exec.Command(
+		deleteOutput, deleteErr := Command(
 			"powercfg",
 			"/delete",
 			newGUID,
@@ -158,7 +157,7 @@ func CreateCustomPlan(
 // runCustomPowerCommand ejecuta un comando de powercfg.
 func runCustomPowerCommand(args ...string) error {
 
-	output, err := exec.Command(
+	output, err := Command(
 		"powercfg",
 		args...,
 	).CombinedOutput()

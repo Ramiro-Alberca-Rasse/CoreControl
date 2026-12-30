@@ -1,6 +1,6 @@
 # CoreControl
 
-Aplicación para Windows que muestra las temperaturas de CPU y GPU y cambia el plan de energía según umbrales configurables.
+Aplicación para Windows que muestra las temperaturas de CPU y GPU y cambia el plan de energía según umbrales configurables de temperatura.
 
 ## Requisitos
 

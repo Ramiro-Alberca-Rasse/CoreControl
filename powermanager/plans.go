@@ -2,7 +2,6 @@ package powermanager
 
 import (
 	"fmt"
-	"os/exec"
 	"regexp"
 	"strings"
 )
@@ -16,7 +15,7 @@ type AvailablePlan struct {
 // ListAvailablePlans obtiene los planes de energía.
 func ListAvailablePlans() ([]AvailablePlan, error) {
 
-	output, err := exec.Command(
+	output, err := Command(
 		"powercfg",
 		"/list",
 	).CombinedOutput()

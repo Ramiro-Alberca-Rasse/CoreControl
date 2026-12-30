@@ -7,7 +7,6 @@ import (
 	"fmt"
 	"io"
 	"os"
-	"os/exec"
 	"regexp"
 	"strconv"
 	"strings"
@@ -185,7 +184,7 @@ func readManagerInt(
 // runManagerPowercfg ejecuta un comando powercfg.
 func runManagerPowercfg(args ...string) error {
 
-	command := exec.Command("powercfg", args...)
+	command := powermanager.Command("powercfg", args...)
 
 	output, err := command.CombinedOutput()
 
@@ -352,7 +351,7 @@ func editCustomPlanProcessor(
 	}
 
 	applyValue := func(setting string, value int) bool {
-		command := exec.Command(
+		command := powermanager.Command(
 			"powercfg",
 			"/setacvalueindex",
 			guid,
@@ -840,7 +839,7 @@ func getProcessorPowerValue(
 	setting string,
 ) (int, error) {
 
-	command := exec.Command(
+	command := powermanager.Command(
 		"powercfg",
 		"/query",
 		guid,
