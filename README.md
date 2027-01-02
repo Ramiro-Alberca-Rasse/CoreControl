@@ -1,14 +1,14 @@
 # CoreControl
 
-\<p align="center">   \<strong>Monitor temperatures. Manage performance. Automate power plans.\</strong> \</p>
+\<p align="center">
+&#x20; \<strong>Monitor temperatures. Manage performance. Automate power plans.\</strong>
+\</p>
 
 \<p align="center">   \<img src="[https://img.shields.io/badge/Language-Go-00ADD8?style=for-the-badge&logo=go&logoColor=white](https://img.shields.io/badge/Language-Go-00ADD8?style=for-the-badge\&logo=go\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-0078D4?style=for-the-badge&logo=windows&logoColor=white](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-0078D4?style=for-the-badge\&logo=windows\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/GUI-Fyne-6C8EBF?style=for-the-badge](https://img.shields.io/badge/GUI-Fyne-6C8EBF?style=for-the-badge)" /> \</p>
 
 \<p align="center">   \<img src="[https://img.shields.io/badge/Version-0.9.0-E87919?style=for-the-badge](https://img.shields.io/badge/Version-0.9.0-E87919?style=for-the-badge)" />   \<img src="[https://img.shields.io/badge/Status-Active%20Development-2EA44F?style=for-the-badge](https://img.shields.io/badge/Status-Active%20Development-2EA44F?style=for-the-badge)" />   \<img src="[https://img.shields.io/badge/Hardware-LibreHardwareMonitor-7CBA3D?style=for-the-badge](https://img.shields.io/badge/Hardware-LibreHardwareMonitor-7CBA3D?style=for-the-badge)" /> \</p>
 
-\<p align="center">
-&#x20; \<img src="docs/images/dashboard.png" width="900" alt="CoreControl Dashboard">
-\</p>
+\<p align="center">   \<img src="docs/images/dashboard.png" width="900" alt="CoreControl Dashboard" /> \</p>
 
 \<p align="center">
 &#x20; A Windows desktop application for monitoring CPU and GPU temperatures and automatically managing Windows power plans.
