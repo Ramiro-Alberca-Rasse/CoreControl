@@ -1,37 +1,26 @@
 # CoreControl
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Language-Go-00ADD8?style=for-the-badge&logo=go&logoColor=white" />
-  <img src="https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-0078D4?style=for-the-badge&logo=windows&logoColor=white" />
-  <img src="https://img.shields.io/badge/GUI-Fyne-6C8EBF?style=for-the-badge" />
-</p>
+\<p align="center">   \<strong>Monitor temperatures. Manage performance. Automate power plans.\</strong> \</p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Version-0.9.0-E87919?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Status-Active%20Development-2EA44F?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Release-Pre--release-orange?style=for-the-badge" />
-</p>
+\<p align="center">   \<img src="[https://img.shields.io/badge/Language-Go-00ADD8?style=for-the-badge&logo=go&logoColor=white](https://img.shields.io/badge/Language-Go-00ADD8?style=for-the-badge\&logo=go\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-0078D4?style=for-the-badge&logo=windows&logoColor=white](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-0078D4?style=for-the-badge\&logo=windows\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/GUI-Fyne-6C8EBF?style=for-the-badge](https://img.shields.io/badge/GUI-Fyne-6C8EBF?style=for-the-badge)" /> \</p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Hardware-LibreHardwareMonitor-7CBA3D?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Power-Windows%20Power%20Management-555555?style=for-the-badge" />
-</p>
+\<p align="center">   \<img src="[https://img.shields.io/badge/Version-0.9.0-E87919?style=for-the-badge](https://img.shields.io/badge/Version-0.9.0-E87919?style=for-the-badge)" />   \<img src="[https://img.shields.io/badge/Status-Active%20Development-2EA44F?style=for-the-badge](https://img.shields.io/badge/Status-Active%20Development-2EA44F?style=for-the-badge)" />   \<img src="[https://img.shields.io/badge/Hardware-LibreHardwareMonitor-7CBA3D?style=for-the-badge](https://img.shields.io/badge/Hardware-LibreHardwareMonitor-7CBA3D?style=for-the-badge)" /> \</p>
 
-<p align="center">
-  <strong>Monitor temperatures. Manage performance. Automate power plans.</strong>
-</p>
+\<p align="center">
+&#x20; \<img src="docs/images/dashboard.png" width="900" alt="CoreControl Dashboard">
+\</p>
 
-<p align="center">
-  A lightweight Windows desktop application for monitoring CPU and GPU temperatures and automatically managing Windows power plans.
-</p>
+\<p align="center">
+&#x20; A Windows desktop application for monitoring CPU and GPU temperatures and automatically managing Windows power plans.
+\</p>
 
-<p align="center">
-  <a href="#english">English</a> · <a href="#español">Español</a>
-</p>
+\<p align="center">
+&#x20; \<a href="#english">English\</a> · \<a href="#español">Español\</a>
+\</p>
 
 ---
 
-<a id="english"></a>
+\<a id="english">\</a>
 
 # English
 
@@ -55,14 +44,6 @@ The goal is simple: make it easier to manage system temperatures and performance
 - **Event log** — Keep track of power plan changes and temperature state transitions.
 - **System tray support** — Continue monitoring in the background when the main window is closed.
 
-## Dashboard
-
-The main dashboard provides an overview of your system's thermal and power status.
-
-![CoreControl Dashboard](docs/images/dashboard.png)
-
-*Replace this image path with the actual location of your screenshot in the repository.*
-
 ## Requirements
 
 - Windows 10 or Windows 11.
@@ -72,7 +53,7 @@ The main dashboard provides an overview of your system's thermal and power statu
 
 1. Open the [Releases](../../releases) section of this repository.
 2. Download the latest `CoreControl.exe`.
-3. Download and extract [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor).
+3. Download and extract LibreHardwareMonitor.
 4. Configure its Remote Web Server as described below.
 5. Launch `CoreControl.exe`.
 
@@ -83,12 +64,15 @@ No Go installation or compiler is required when using the precompiled executable
 CoreControl retrieves hardware sensor information through LibreHardwareMonitor's built-in web server.
 
 1. Extract LibreHardwareMonitor and run it as administrator.
+
 2. Install the PawnIO driver if prompted.
+
 3. Open:
 
    `Options → Remote Web Server → Run`
 
 4. Use the default port `8085`.
+
 5. Keep LibreHardwareMonitor running while using CoreControl.
 
 The default CoreControl endpoint is:
@@ -152,7 +136,7 @@ CoreControl is written in Go and uses [Fyne](https://fyne.io/) for its graphical
 Clone the repository:
 
 ```bash
-git clone <repository-url>
+git clone <YOUR-REPOSITORY-URL>
 cd CoreControl
 ```
 
@@ -193,11 +177,11 @@ If you would like to improve CoreControl, feel free to open an issue or submit a
 
 ## License
 
-See the [LICENSE](LICENSE) file for licensing information.
+CoreControl is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
 
 ---
 
-<a id="español"></a>
+\<a id="español">\</a>
 
 # Español
 
@@ -221,14 +205,6 @@ El objetivo es simple: facilitar el control de las temperaturas y el rendimiento
 - **Registro de eventos** — Consultá los cambios de planes de energía y las transiciones entre estados de temperatura.
 - **Funcionamiento en segundo plano** — Continuá monitoreando el equipo desde la bandeja del sistema al cerrar la ventana principal.
 
-## Panel principal
-
-El dashboard permite visualizar de un vistazo el estado térmico y energético del equipo.
-
-![Panel principal de CoreControl](docs/images/dashboard.png)
-
-*Reemplazá esta ruta por la ubicación real de la captura dentro del repositorio.*
-
 ## Requisitos
 
 - Windows 10 o Windows 11.
@@ -238,7 +214,7 @@ El dashboard permite visualizar de un vistazo el estado térmico y energético d
 
 1. Entrá en la sección [Releases](../../releases) del repositorio.
 2. Descargá la última versión de `CoreControl.exe`.
-3. Descargá y descomprimí [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor).
+3. Descargá y descomprimí LibreHardwareMonitor.
 4. Configurá su servidor web remoto siguiendo las instrucciones de abajo.
 5. Ejecutá `CoreControl.exe`.
 
@@ -249,12 +225,15 @@ Si utilizás el ejecutable compilado, no necesitás instalar Go ni un compilador
 CoreControl obtiene la información de los sensores mediante el servidor web integrado de LibreHardwareMonitor.
 
 1. Descomprimí LibreHardwareMonitor y ejecutalo como administrador.
+
 2. Instalá el controlador PawnIO si el programa te lo solicita.
+
 3. Abrí:
 
    `Options → Remote Web Server → Run`
 
 4. Utilizá el puerto predeterminado `8085`.
+
 5. Dejá LibreHardwareMonitor abierto mientras utilizás CoreControl.
 
 La dirección predeterminada que utiliza CoreControl es:
@@ -318,7 +297,7 @@ CoreControl está desarrollado en Go y utiliza [Fyne](https://fyne.io/) para su 
 Cloná el repositorio:
 
 ```bash
-git clone <repository-url>
+git clone <YOUR-REPOSITORY-URL>
 cd CoreControl
 ```
 
@@ -359,4 +338,4 @@ Si querés ayudar a mejorar CoreControl, podés abrir un issue o enviar un pull 
 
 ## Licencia
 
-Consultá el archivo [LICENSE](LICENSE) para conocer las condiciones de uso y distribución del proyecto.
+CoreControl está distribuido bajo la licencia MIT. Consultá el archivo [LICENSE](LICENSE) para conocer sus condiciones.
